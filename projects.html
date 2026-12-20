@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Projects built by Bandhavya I Y including EduPath, SmartPost, PassShield, and CampusNotes Hub.">
+  <title>Projects | Bandhavya I Y</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">BY</span>
+        <span>Bandhavya <span class="gradient-text">I Y</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="biodata.html">Bio-data</a></li>
+        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="certificates.html">Certificates</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html" class="nav-admin-link">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header container">
+      <span class="eyebrow">Portfolio Showcase</span>
+      <h1>My <span class="gradient-text">Projects</span></h1>
+      <p>Filter by domain and click <strong>View Project</strong> on any card to read full details, features, and technologies used.</p>
+    </section>
+
+    <section class="section" style="padding-top: 1.5rem;">
+      <div class="container">
+        <!-- Category Filter Buttons -->
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All Projects</button>
+          <button type="button" class="filter-btn" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+          <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Development</button>
+          <button type="button" class="filter-btn" data-filter="security" aria-pressed="false">Cybersecurity</button>
+        </div>
+
+        <!-- Project Cards Grid -->
+        <div class="grid-2">
+          <article class="card project-card reveal" data-category="ai web">
+            <p class="project-meta">AI &amp; ML &bull; Web Development</p>
+            <h3>EduPath</h3>
+            <p>
+              A student career and education guidance system that matches learner interests and skills with
+              suitable degree streams, learning roadmaps, and future career options.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag tag-purple">SQL</span>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="btn btn-primary btn-sm" data-project-id="edupath">View Project</button>
+            </div>
+          </article>
+
+          <article class="card project-card reveal" data-category="ai">
+            <p class="project-meta">AI &amp; ML &bull; Python Chatbot</p>
+            <h3>SmartPost</h3>
+            <p>
+              An AI-powered chatbot designed for the Indian Post Office to answer everyday queries about
+              Speed Post, savings schemes, parcel rules, and tracking procedures.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag tag-purple">NLP / AI</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <div class="card-footer">
+              <button type="button" class="btn btn-primary btn-sm" data-project-id="smartpost">View Project</button>
+            </div>
+          </article>
+
+
+        </div>
+
+        <div class="text-center mt-3 reveal">
+          <p class="mb-1" style="color: var(--text-muted);">Interested in collaborating or seeing more code as I upload it?</p>
+          <a href="https://github.com/Bandhavya-IY" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Visit My GitHub &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Project Details Modal -->
+  <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close project details">&times;</button>
+      <p class="project-meta" id="modal-category"></p>
+      <h3 id="modal-title">Project Title</h3>
+      <p id="modal-summary" class="mt-1"></p>
+      <h4 class="mt-2" style="font-size: 1rem; color: var(--cyan);">Key Highlights</h4>
+      <ul class="modal-list" id="modal-highlights"></ul>
+      <div class="tag-list" id="modal-tags"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">BY</span>
+            <span>Bandhavya <span class="gradient-text">I Y</span></span>
+          </a>
+          <p class="mt-1" style="color: var(--text-muted); font-size: 0.92rem; max-width: 340px;">
+            5th Semester CSE student passionate about AI, Machine Learning, Cybersecurity, and clean Web Development.
+          </p>
+        </div>
+        <div>
+          <h3 class="mb-1" style="font-size: 1rem;">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Education</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="biodata.html">Bio-data</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="certificates.html">Certificates</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-1" style="font-size: 1rem;">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:bandhavyaiy6@gmail.com">bandhavyaiy6@gmail.com</a></li>
+            <li><a href="https://github.com/Bandhavya-IY" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+            <li><a href="https://www.linkedin.com/in/bandhavya-iy-259b2538b" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Bandhavya I Y. Built with HTML5, CSS3 &amp; JavaScript.</p>
+        <p>Aspiring Software Engineer &bull; CSE Portfolio</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">&uarr;</button>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact Bandhavya I Y using the validated contact form or direct email, GitHub, and LinkedIn links.">
+  <title>Contact | Bandhavya I Y</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">BY</span>
+        <span>Bandhavya <span class="gradient-text">I Y</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="biodata.html">Bio-data</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="certificates.html">Certificates</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        <li><a href="admin.html" class="nav-admin-link">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header container">
+      <span class="eyebrow">Let's Connect</span>
+      <h1>Contact <span class="gradient-text">Me</span></h1>
+      <p>Have a question about my projects, want to collaborate on a tech idea, or just say hello? Send a message below.</p>
+    </section>
+
+    <section class="section" style="padding-top: 1.5rem;">
+      <div class="container grid-2">
+        <!-- Contact Details Card -->
+        <aside class="card card-static reveal">
+          <h2 class="mb-2">Contact <span class="gradient-text">Information</span></h2>
+
+          <div class="contact-info-item">
+            <div class="card-icon" aria-hidden="true">&#9993;</div>
+            <div>
+              <h3>Email</h3>
+              <p><a href="mailto:bandhavyaiy6@gmail.com">bandhavyaiy6@gmail.com</a></p>
+              <button type="button" class="btn btn-secondary btn-sm mt-1" data-copy="bandhavyaiy6@gmail.com">Copy Email</button>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="card-icon" aria-hidden="true">&#128222;</div>
+            <div>
+              <h3>Phone</h3>
+              <p><a href="tel:+919535637918">+91 95356 37918</a></p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="card-icon" aria-hidden="true">&#128187;</div>
+            <div>
+              <h3>GitHub</h3>
+              <p><a href="https://github.com/Bandhavya-IY" target="_blank" rel="noopener noreferrer">github.com/Bandhavya-IY</a></p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="card-icon" aria-hidden="true">&#128188;</div>
+            <div>
+              <h3>LinkedIn</h3>
+              <p><a href="https://www.linkedin.com/in/bandhavya-iy-259b2538b" target="_blank" rel="noopener noreferrer">linkedin.com/in/bandhavya-iy-259b2538b</a></p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="card-icon" aria-hidden="true">&#128205;</div>
+            <div>
+              <h3>Location</h3>
+              <p>Hassan, Karnataka, India – 573216</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Validated Contact Form -->
+        <div class="card card-static reveal">
+          <h2 class="mb-2">Send a <span class="gradient-text">Message</span></h2>
+
+          <form id="contact-form" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" autocomplete="name" required>
+              <span class="error-msg" id="name-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address *</label>
+              <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+              <span class="error-msg" id="email-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject *</label>
+              <input type="text" id="subject" name="subject" class="form-control" placeholder="Project collaboration, internship, etc." required>
+              <span class="error-msg" id="subject-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" rows="5" class="form-control" placeholder="Write your message here..." required></textarea>
+              <span class="error-msg" id="message-error" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">BY</span>
+            <span>Bandhavya <span class="gradient-text">I Y</span></span>
+          </a>
+          <p class="mt-1" style="color: var(--text-muted); font-size: 0.92rem; max-width: 340px;">
+            5th Semester CSE student passionate about AI, Machine Learning, Cybersecurity, and clean Web Development.
+          </p>
+        </div>
+        <div>
+          <h3 class="mb-1" style="font-size: 1rem;">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Education</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="biodata.html">Bio-data</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="certificates.html">Certificates</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-1" style="font-size: 1rem;">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:bandhavyaiy6@gmail.com">bandhavyaiy6@gmail.com</a></li>
+            <li><a href="https://github.com/Bandhavya-IY" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+            <li><a href="https://www.linkedin.com/in/bandhavya-iy-259b2538b" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Bandhavya I Y. Built with HTML5, CSS3 &amp; JavaScript.</p>
+        <p>Aspiring Software Engineer &bull; CSE Portfolio</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">&uarr;</button>
+  <script src="js/script.js"></script>
+</body>
+</html>

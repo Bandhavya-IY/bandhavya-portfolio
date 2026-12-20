@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio, resume, and bio-data website of Bandhavya I Y, 5th semester Computer Science Engineering student.">
+  <title>Bandhavya I Y | Portfolio &amp; Student Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">BY</span>
+        <span>Bandhavya <span class="gradient-text">I Y</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="biodata.html">Bio-data</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="certificates.html">Certificates</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html" class="nav-admin-link">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Welcome to my portfolio</span>
+          <h1 class="hero-title">Hi, I'm <span class="gradient-text">Bandhavya I Y</span></h1>
+          <p class="hero-typing" aria-live="polite">
+            <span id="typing-text">CSE Student (5th Semester)</span><span class="cursor" aria-hidden="true">|</span>
+          </p>
+          <p class="hero-desc">
+            A passionate 5th semester Computer Science Engineering student exploring
+            <strong>AI, Machine Learning, Cybersecurity, Python</strong>, and
+            <strong>Web Development</strong>. Working toward my goal of becoming a
+            skilled Software Engineer who builds meaningful, user-focused solutions.
+          </p>
+          <div class="btn-group">
+            <a href="projects.html" class="btn btn-primary">Explore Projects</a>
+            <a href="resume.html" class="btn btn-secondary">View Resume</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="avatar-ring">
+            <!-- Replace images/profile.jpg with your own portrait photo anytime -->
+            <img src="images/profile.jpg" alt="Portrait illustration of Bandhavya I Y, Computer Science Engineering student">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Overview Stats -->
+    <section class="section" aria-label="Quick highlights">
+      <div class="container grid-4 reveal">
+        <div class="card hero-stat">
+          <span class="stat-number gradient-text">5th Sem</span>
+          <span class="stat-label">B.E. Computer Science</span>
+        </div>
+        <div class="card hero-stat">
+          <span class="stat-number gradient-text">6+</span>
+          <span class="stat-label">Core Tech Skills</span>
+        </div>
+        <div class="card hero-stat">
+          <span class="stat-number gradient-text">4</span>
+          <span class="stat-label">Featured Projects</span>
+        </div>
+        <div class="card hero-stat">
+          <span class="stat-number gradient-text">AI &amp; Sec</span>
+          <span class="stat-label">Primary Focus Areas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Focus Areas -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>What I <span class="gradient-text">Focus On</span></h2>
+          <p>Combining strong computer science fundamentals with modern technologies to solve real-world problems.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">&#129302;</div>
+            <h3>AI &amp; Machine Learning</h3>
+            <p>Building intelligent helpers and data-driven student guidance tools powered by Python and NLP concepts.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">&#128274;</div>
+            <h3>Cybersecurity</h3>
+            <p>Learning secure coding practices, password hygiene, and privacy-first design to build safer software.</p>
+          </article>
+
+          <article class="card reveal">
+            <div class="card-icon" aria-hidden="true">&#128187;</div>
+            <h3>Web Development</h3>
+            <p>Crafting clean, responsive, and accessible web interfaces using semantic HTML5, CSS3, JavaScript, and SQL.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects Preview -->
+    <section class="section">
+      <div class="container">
+        <div class="section-heading reveal">
+          <h2>Featured <span class="gradient-text">Projects</span></h2>
+          <p>Highlights of academic and personal projects I have built during my engineering journey.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card reveal">
+            <p class="project-meta">AI &amp; Web Development</p>
+            <h3>EduPath</h3>
+            <p>Student career and education guidance system helping learners discover suitable academic tracks and skill roadmaps.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">HTML/CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag tag-purple">SQL</span>
+            </div>
+          </article>
+
+          <article class="card reveal">
+            <p class="project-meta">AI Chatbot &amp; NLP</p>
+            <h3>SmartPost</h3>
+            <p>An AI chatbot designed for the Indian Post Office to answer queries about postal services, schemes, and parcel guidance.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag tag-purple">AI / NLP</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="text-center mt-3 reveal">
+          <a href="projects.html" class="btn btn-secondary">See All Projects &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Navigation CTA -->
+    <section class="section">
+      <div class="container reveal">
+        <div class="card card-static text-center">
+          <h2>Explore My <span class="gradient-text">Full Profile</span></h2>
+          <p class="mt-1 mb-2">Check out my detailed academic resume, structured bio-data, or send a message to collaborate.</p>
+          <div class="btn-group" style="justify-content: center;">
+            <a href="about.html" class="btn btn-secondary">About Me</a>
+            <a href="biodata.html" class="btn btn-secondary">View Bio-data</a>
+            <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">BY</span>
+            <span>Bandhavya <span class="gradient-text">I Y</span></span>
+          </a>
+          <p class="mt-1" style="color: var(--text-muted); font-size: 0.92rem; max-width: 340px;">
+            5th Semester CSE student passionate about AI, Machine Learning, Cybersecurity, and clean Web Development.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="mb-1" style="font-size: 1rem;">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Education</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="biodata.html">Bio-data</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="certificates.html">Certificates</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="mb-1" style="font-size: 1rem;">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:bandhavyaiy6@gmail.com">bandhavyaiy6@gmail.com</a></li>
+            <li><a href="https://github.com/Bandhavya-IY" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+            <li><a href="https://www.linkedin.com/in/bandhavya-iy-259b2538b" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Bandhavya I Y. Built with HTML5, CSS3 &amp; JavaScript.</p>
+        <p>Aspiring Software Engineer &bull; CSE Portfolio</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">&uarr;</button>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Admin Dashboard for Bandhavya I Y's portfolio to view visitors, contact messages, and manage certificates.">
+  <title>Admin Dashboard | Bandhavya I Y</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">BY</span>
+        <span>Bandhavya <span class="gradient-text">I Y</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="biodata.html">Bio-data</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="certificates.html">Certificates</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html" class="nav-admin-link active" aria-current="page">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container" style="padding-bottom: 3rem;">
+    <!-- Local Passcode Gate -->
+    <section id="admin-gate" class="card card-static admin-gate" aria-labelledby="gate-heading">
+      <div class="card-icon" aria-hidden="true" style="margin-inline: auto;">&#128274;</div>
+      <h1 id="gate-heading" style="font-size: 1.7rem;">Admin <span class="gradient-text">Dashboard</span></h1>
+      <p class="mt-1 mb-2" style="color: var(--text-muted); font-size: 0.94rem;">
+        Enter your passcode to view visitors, contact messages, and manage certificates.<br>
+        <strong>Default passcode:</strong> <code>2026</code>
+      </p>
+
+      <form id="admin-login-form" novalidate>
+        <div class="form-group" style="text-align: left;">
+          <label for="admin-pin-input">Passcode</label>
+          <input type="password" id="admin-pin-input" class="form-control" placeholder="Enter passcode (default: 2026)" autocomplete="current-password" required>
+          <span class="error-msg" id="admin-login-error" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Unlock Dashboard</button>
+      </form>
+
+      <p class="mt-2" style="font-size: 0.8rem; color: var(--text-muted);">
+        Note: Because this website uses pure HTML/CSS/JS with no backend server, this passcode is a local browser lock for demo/academic use.
+      </p>
+    </section>
+
+    <!-- Main Dashboard (shown after unlock) -->
+    <section id="admin-dashboard" style="display: none; padding-top: 2.5rem;">
+      <div class="admin-topbar">
+        <div>
+          <span class="eyebrow">Portfolio Management</span>
+          <h1 style="font-size: clamp(1.75rem, 3.5vw, 2.4rem);">Admin <span class="gradient-text">Dashboard</span></h1>
+        </div>
+        <div class="btn-group">
+          <a href="certificates.html" class="btn btn-secondary btn-sm">View Certificates Page</a>
+          <button type="button" id="admin-logout-btn" class="btn btn-danger btn-sm">Lock Dashboard</button>
+        </div>
+      </div>
+
+      <div class="note-banner">
+        <strong>How storage works:</strong> This static site saves visitors, contact messages, and uploaded certificates inside <strong>this browser's localStorage</strong> so it works offline, on Live Server, and on GitHub Pages with zero setup. To track visitors and receive messages from <em>other</em> people's devices globally, connect a free cloud service (Formspree, Supabase, or Firebase) later.
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="admin-tabs" role="tablist" aria-label="Dashboard sections">
+        <button type="button" class="admin-tab active" role="tab" aria-selected="true" data-tab="panel-overview">Overview</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="panel-visitors">Visitors</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="panel-messages">
+          Messages
+          <span class="badge-count" id="messages-unread-badge" style="display: none;">0</span>
+        </button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="panel-certificates">Certificates</button>
+        <button type="button" class="admin-tab" role="tab" aria-selected="false" data-tab="panel-settings">Settings</button>
+      </div>
+
+      <!-- TAB 1: Overview -->
+      <div id="panel-overview" class="admin-panel active" role="tabpanel">
+        <div class="grid-4 mb-2">
+          <div class="card card-static kpi-card">
+            <span class="kpi-label">Total Page Views</span>
+            <div class="kpi-value gradient-text" id="kpi-views">0</div>
+            <span class="kpi-sub">Recorded in this browser</span>
+          </div>
+          <div class="card card-static kpi-card">
+            <span class="kpi-label">Unique Sessions</span>
+            <div class="kpi-value gradient-text" id="kpi-sessions">0</div>
+            <span class="kpi-sub">Tab / browser visits</span>
+          </div>
+          <div class="card card-static kpi-card">
+            <span class="kpi-label">Contact Messages</span>
+            <div class="kpi-value gradient-text" id="kpi-messages">0</div>
+            <span class="kpi-sub" id="kpi-unread-sub">0 unread</span>
+          </div>
+          <div class="card card-static kpi-card">
+            <span class="kpi-label">Certificates</span>
+            <div class="kpi-value gradient-text" id="kpi-certs">0</div>
+            <span class="kpi-sub">Shown on Certificates page</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card card-static">
+            <h2>Views by <span class="gradient-text">Page</span></h2>
+            <div class="bar-chart" id="overview-page-chart"></div>
+          </div>
+
+          <div class="card card-static">
+            <h2>Recent <span class="gradient-text">Messages</span></h2>
+            <div id="overview-recent-messages" class="mt-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Visitors -->
+      <div id="panel-visitors" class="admin-panel" role="tabpanel">
+        <div class="card card-static mb-2">
+          <h2>Page Breakdown</h2>
+          <div class="bar-chart" id="visitors-page-chart"></div>
+        </div>
+
+        <div class="card card-static">
+          <div class="admin-toolbar">
+            <h2>Recent Visit Log</h2>
+            <input type="search" id="visitor-search" class="form-control admin-search" placeholder="Filter by page, device, or source...">
+            <div class="btn-group">
+              <button type="button" id="export-visitors-btn" class="btn btn-secondary btn-sm">Export CSV</button>
+              <button type="button" id="reset-visitors-btn" class="btn btn-danger btn-sm">Reset Stats</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="biodata-table">
+              <thead>
+                <tr>
+                  <th>Date &amp; Time</th>
+                  <th>Page</th>
+                  <th>Device</th>
+                  <th>Source</th>
+                </tr>
+              </thead>
+              <tbody id="visitors-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Messages -->
+      <div id="panel-messages" class="admin-panel" role="tabpanel">
+        <div class="admin-toolbar">
+          <input type="search" id="message-search" class="form-control admin-search" placeholder="Search name, email, subject, or text...">
+          <div class="btn-group">
+            <button type="button" class="filter-btn msg-filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn msg-filter-btn" data-filter="unread">Unread</button>
+            <button type="button" class="filter-btn msg-filter-btn" data-filter="read">Read</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="export-messages-btn" class="btn btn-secondary btn-sm">Export CSV</button>
+            <button type="button" id="clear-messages-btn" class="btn btn-danger btn-sm">Clear All</button>
+          </div>
+        </div>
+
+        <div class="message-list" id="messages-list"></div>
+      </div>
+
+      <!-- TAB 4: Certificates Manager -->
+      <div id="panel-certificates" class="admin-panel" role="tabpanel">
+        <div class="card card-static mb-2">
+          <h2 id="cert-form-heading" class="mb-2">Add New Certificate</h2>
+
+          <form id="cert-form" novalidate>
+            <div class="grid-2">
+              <div class="form-group">
+                <label for="cert-title">Certificate Title *</label>
+                <input type="text" id="cert-title" class="form-control" placeholder="e.g., Python for Everybody" required>
+              </div>
+              <div class="form-group">
+                <label for="cert-issuer">Issuing Organization *</label>
+                <input type="text" id="cert-issuer" class="form-control" placeholder="e.g., Coursera, Infosys Springboard, NPTEL" required>
+              </div>
+            </div>
+
+            <div class="grid-3">
+              <div class="form-group">
+                <label for="cert-category">Category</label>
+                <select id="cert-category" class="form-control">
+                  <option value="ai">AI &amp; ML</option>
+                  <option value="security">Cybersecurity</option>
+                  <option value="web">Web Development</option>
+                  <option value="python">Python</option>
+                  <option value="hackathon">Hackathon</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cert-date">Issue Date</label>
+                <input type="date" id="cert-date" class="form-control">
+              </div>
+              <div class="form-group">
+                <label for="cert-id">Credential ID (optional)</label>
+                <input type="text" id="cert-id" class="form-control" placeholder="e.g., CERT-2026-001">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="cert-url">Verification / PDF Link (optional)</label>
+              <input type="url" id="cert-url" class="form-control" placeholder="https://...">
+            </div>
+
+            <div class="form-group">
+              <label for="cert-desc">Short Description (optional)</label>
+              <textarea id="cert-desc" rows="2" class="form-control" placeholder="What skills or topics this certificate covers..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="cert-image">Upload Certificate File (JPG, PNG, WEBP, GIF, or PDF — up to 15 MB)</label>
+              <input type="file" id="cert-image" class="form-control" accept="image/*,.pdf,application/pdf">
+              <small id="cert-file-info" style="display: block; margin-top: 0.4rem; color: var(--text-muted); font-size: 0.84rem;">
+                Photos are auto-compressed for fast loading. PDFs up to 15 MB are stored directly in browser IndexedDB.
+              </small>
+              <img id="cert-upload-preview" class="upload-preview" alt="Selected certificate preview">
+              <div id="cert-pdf-badge" style="display: none; margin-top: 0.75rem; padding: 0.85rem 1rem; border-radius: var(--radius-sm); border: 1px dashed var(--cyan); background: rgba(34, 211, 238, 0.08); color: var(--text-primary); font-size: 0.9rem;"></div>
+            </div>
+
+            <div class="btn-group">
+              <button type="submit" id="cert-submit-btn" class="btn btn-primary">Save Certificate</button>
+              <button type="button" id="cert-cancel-edit" class="btn btn-secondary" style="display: none;">Cancel Edit</button>
+            </div>
+            <div id="cert-form-status" class="form-status" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+
+        <div class="card card-static">
+          <div class="admin-toolbar">
+            <h2>Saved Certificates</h2>
+            <span id="cert-storage-badge" style="font-size: 0.82rem; color: var(--cyan);">Storage: checking...</span>
+            <a href="certificates.html" class="btn btn-secondary btn-sm">Preview Public Gallery &rarr;</a>
+          </div>
+          <div id="admin-certs-list"></div>
+        </div>
+      </div>
+
+      <!-- TAB 5: Settings -->
+      <div id="panel-settings" class="admin-panel" role="tabpanel">
+        <div class="grid-2">
+          <div class="card card-static">
+            <h2 class="mb-2">Change Admin Passcode</h2>
+            <form id="pin-change-form" novalidate>
+              <div class="form-group">
+                <label for="new-pin-input">New Passcode (min 4 characters)</label>
+                <input type="password" id="new-pin-input" class="form-control" placeholder="Enter new passcode" required>
+              </div>
+              <div class="form-group">
+                <label for="confirm-pin-input">Confirm New Passcode</label>
+                <input type="password" id="confirm-pin-input" class="form-control" placeholder="Re-enter new passcode" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Update Passcode</button>
+              <div id="pin-change-status" class="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <div class="card card-static">
+            <h2 class="mb-2">Backup &amp; Demo Tools</h2>
+            <p style="font-size: 0.92rem;" class="mb-2">
+              Export all your visitors, messages, and certificates as a single JSON file to back up or transfer between browsers.
+            </p>
+            <div class="btn-group mb-2">
+              <button type="button" id="export-backup-btn" class="btn btn-secondary btn-sm">Export Backup JSON</button>
+              <label for="import-backup-input" class="btn btn-secondary btn-sm" style="cursor: pointer;">Import Backup JSON</label>
+              <input type="file" id="import-backup-input" accept="application/json" style="display: none;">
+            </div>
+            <div class="btn-group">
+              <button type="button" id="load-sample-btn" class="btn btn-secondary btn-sm">Load Sample Demo Data</button>
+              <button type="button" id="wipe-all-btn" class="btn btn-danger btn-sm">Clear All Local Data</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top: none; padding-top: 0;">
+        <p>&copy; <span id="current-year">2026</span> Bandhavya I Y &bull; Admin Dashboard</p>
+        <p><a href="index.html">Back to Portfolio</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="admin-toast" role="status" aria-live="polite"></div>
+  <script src="js/cert-store.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

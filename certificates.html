@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Certificates and achievements earned by Bandhavya I Y in AI, Cybersecurity, Python, Web Development, and hackathons.">
+  <title>Certificates | Bandhavya I Y</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Primary navigation">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">BY</span>
+        <span>Bandhavya <span class="gradient-text">I Y</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="biodata.html">Bio-data</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="certificates.html" class="active" aria-current="page">Certificates</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html" class="nav-admin-link">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-header container">
+      <span class="eyebrow">Credentials &amp; Learning</span>
+      <h1>My <span class="gradient-text">Certificates</span></h1>
+      <p>Verified courses, workshops, and hackathon certificates added through the Admin Dashboard.</p>
+    </section>
+
+    <section class="section" style="padding-top: 1.5rem;">
+      <div class="container">
+        <!-- Category Filters -->
+        <div class="filter-bar" role="group" aria-label="Filter certificates by category">
+          <button type="button" class="filter-btn cert-filter-btn active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn cert-filter-btn" data-filter="ai" aria-pressed="false">AI &amp; ML</button>
+          <button type="button" class="filter-btn cert-filter-btn" data-filter="security" aria-pressed="false">Cybersecurity</button>
+          <button type="button" class="filter-btn cert-filter-btn" data-filter="web" aria-pressed="false">Web Dev</button>
+          <button type="button" class="filter-btn cert-filter-btn" data-filter="python" aria-pressed="false">Python</button>
+          <button type="button" class="filter-btn cert-filter-btn" data-filter="hackathon" aria-pressed="false">Hackathon</button>
+          <button type="button" class="filter-btn cert-filter-btn" data-filter="other" aria-pressed="false">Other</button>
+        </div>
+
+        <!-- Certificates Grid (populated dynamically from localStorage) -->
+        <div class="grid-3" id="certificates-grid"></div>
+
+        <!-- Empty State -->
+        <div class="card card-static empty-state" id="certificates-empty">
+          <div class="empty-state-icon" aria-hidden="true">&#127941;</div>
+          <h3>No Certificates Yet</h3>
+          <p class="mt-1 mb-2" id="certificates-empty-msg">
+            No certificates added yet. Open the Admin Dashboard to upload your certificates and they will appear here automatically.
+          </p>
+          <a href="admin.html" class="btn btn-primary btn-sm">Add Certificate in Admin</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Accessible Certificate Preview Modal -->
+  <div class="modal-overlay" id="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal">
+      <button type="button" class="modal-close" id="cert-modal-close" aria-label="Close certificate preview">&times;</button>
+      <p class="project-meta" id="cert-modal-category"></p>
+      <h3 id="cert-modal-title">Certificate Title</h3>
+      <p id="cert-modal-issuer" style="color: var(--purple-light); font-weight: 500; font-size: 0.94rem;"></p>
+      <p id="cert-modal-id" style="color: var(--cyan); font-size: 0.88rem; margin-top: 0.35rem;"></p>
+      <p id="cert-modal-desc" class="mt-1"></p>
+      <img id="cert-modal-img" class="cert-preview-img" src="" alt="" style="display: none;">
+      <div class="btn-group mt-2">
+        <a id="cert-modal-download" href="certificates.html" download="certificate.pdf" class="btn btn-secondary btn-sm" style="display: none;">Download PDF &darr;</a>
+        <a id="cert-modal-link" href="certificates.html" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="display: none;">Verify Credential &nearr;</a>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="logo">
+            <span class="logo-mark" aria-hidden="true">BY</span>
+            <span>Bandhavya <span class="gradient-text">I Y</span></span>
+          </a>
+          <p class="mt-1" style="color: var(--text-muted); font-size: 0.92rem; max-width: 340px;">
+            5th Semester CSE student passionate about AI, Machine Learning, Cybersecurity, and clean Web Development.
+          </p>
+        </div>
+        <div>
+          <h3 class="mb-1" style="font-size: 1rem;">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About &amp; Education</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="biodata.html">Bio-data</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="certificates.html">Certificates</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="admin.html">Admin Dashboard</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mb-1" style="font-size: 1rem;">Connect</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:bandhavyaiy6@gmail.com">bandhavyaiy6@gmail.com</a></li>
+            <li><a href="https://github.com/Bandhavya-IY" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+            <li><a href="https://www.linkedin.com/in/bandhavya-iy-259b2538b" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span id="current-year">2026</span> Bandhavya I Y. Built with HTML5, CSS3 &amp; JavaScript.</p>
+        <p>Aspiring Software Engineer &bull; CSE Portfolio</p>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">&uarr;</button>
+  <script src="js/cert-store.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
